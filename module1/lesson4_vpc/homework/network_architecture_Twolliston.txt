@@ -1,0 +1,46 @@
+NETWORK ARCHITECTURE — Twolliston
+Designed for region: us-east-1
+Availability Zones:  us-east-1a, us-east-1b, us-east-1c
+
+VPC
+  Name:        balerica-vpc
+  CIDR:        10.167.0.0/16
+
+
+Public Subnet
+A: 10.167.1.0/24    (us-east-1a)
+B: 10.167.2.0/24    (us-east-1b)
+C: 10.167.3.0/24    (us-east-1c)
+
+
+Private Subnet 1
+A: 10.167.11.0/24   (us-east-1a)
+B: 10.167.12.0/24   (us-east-1b)
+C: 10.167.13.0/24   (us-east-1c)
+
+
+Private Subnet 2
+A: 10.167.21.0/24   (us-east-1a)
+B: 10.167.22.0/24   (us-east-1b)
+C: 10.167.23.0/24   (us-east-1c)
+
+
+WHY I DESIGNED IT THIS WAY
+
+The VPC uses a /16 prefix, meaning the first 16 bits of the address (10.167) are fixed
+and the remaining 16 bits are available for subnets and hosts — giving 65,536 total
+addresses across the entire network, well inside the RFC 1918 Class A private range
+10.0.0.0/8. Each subnet uses a /24 prefix, fixing 24 bits and leaving 8 bits for host
+addresses, which yields 256 total addresses and 251 AWS-usable addresses per subnet
+(AWS reserves 5: the network address, the VPC router at .1, DNS at .2, future use at
+.3, and the broadcast address at .255). The second octet 167 is derived from the last
+two digits of my birth year (1967), making every address in this VPC uniquely mine and
+easy to distinguish from Theo's 10.20.x.x range or any classmate's range. The third
+octet encodes both the tier and the Availability Zone: public subnets sit in .1, .2,
+and .3 (one per AZ in order A, B, C), Private Subnet 1 sits in .11, .12, and .13, and
+Private Subnet 2 sits in .21, .22, and .23 — so a glance at any IP address like
+10.167.12.50 immediately tells you it is in Private Tier 1, AZ B. Keeping public
+subnets in the low .1–.3 range and private subnets in the .11–.23 range leaves the
+large .30–.255 space in the third octet unused, following the AWS Well-Architected
+recommendation (REL02-BP03) to leave room for expansion and additional AZs without
+renumbering anything that already exists.
