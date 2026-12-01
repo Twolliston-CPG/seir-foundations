@@ -10,9 +10,9 @@
 
 | Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
 |----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
-| A | 2026-11-30 | America/Chicago | us-east-1a | 10.167.1.0/24 | 10.167.1.227 | vpc-0c96cb05660a87403 | i-046597e6b6cd2657c | ec2-100-58-167-39.compute-1.amazonaws.com | [`screenshots/public_subnet_a.jpg`](screenshots/public_subnet_a.jpg) | Yes |
-| B | 2026-11-30 | America/Chicago | us-east-1b | 10.167.2.0/24 | 10.167.2.198 | vpc-0c96cb05660a87403 | i-02ead0c6eb36c1aa7 | ec2-32-194-175-92.compute-1.amazonaws.com | [`screenshots/public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
-| C | 2026-11-30 | America/Chicago | us-east-1c | 10.167.3.0/24 | 10.167.3.198 | vpc-0c96cb05660a87403 | i-01d558d02330f726e | ec2-98-84-149-190.compute-1.amazonaws.com | [`screenshots/public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
+| A | 2026-11-30 | America/New York | us-east-1a | 10.167.1.0/24 | 10.167.1.227 | vpc-0c96cb05660a87403 | i-046597e6b6cd2657c | ec2-100-58-167-39.compute-1.amazonaws.com | [`screenshots/public_subnet_a.jpg`](screenshots/public_subnet_a.jpg) | Yes |
+| B | 2026-11-30 | America/New York | us-east-1b | 10.167.2.0/24 | 10.167.2.198 | vpc-0c96cb05660a87403 | i-02ead0c6eb36c1aa7 | ec2-32-194-175-92.compute-1.amazonaws.com | [`screenshots/public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
+| C | 2026-11-30 | America/New York | us-east-1c | 10.167.3.0/24 | 10.167.3.198 | vpc-0c96cb05660a87403 | i-01d558d02330f726e | ec2-98-84-149-190.compute-1.amazonaws.com | [`screenshots/public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 
 > Fill in Private IPv4, VPC ID, Instance ID, and Public IPv4 DNS from your screenshots and EC2 console after completing the lab. All three rows must share the same VPC ID.
 
