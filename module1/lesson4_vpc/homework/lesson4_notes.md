@@ -56,7 +56,7 @@ When I launched Instance B, I selected the wrong subnet in the Network settings 
 |----------|----|--------|--------------|-------------|-------------|
 | A | us-east-1a | 10.167.1.0/24 | 10.167.1.227 | i-046597e6b6cd2657c | Yes |
 | B | us-east-1b | 10.167.2.0/24 | 10.167.2.198 | i-02ead0c6eb36c1aa7 | Yes |
-| C | us-east-1c | 10.167.3.0/24 | 10.167.3.198 | i-01d558d02330f726e | Yes |
+| C | us-east-1c | 10.167.3.0/24 | 10.167.3.19 | i-01d558d02330f726e | Yes |
 
 ---
 
