@@ -50,6 +50,30 @@ When I launched Instance B, I selected the wrong subnet in the Network settings 
 
 ---
 
+## BAM_7.1 — check_my_vpc.py
+
+Running `python3 check_my_vpc.py` against my plan (10.167.0.0/16, 9 subnets) printed
+`PLAN OK` — all subnets are inside the VPC, on valid /24 boundaries, and non-overlapping.
+This matched my hand math from `subnetting_practice_Twolliston.txt`: each /24 starts at a
+third-octet multiple of 1 (which is trivially valid since every integer is a multiple of 1),
+and the ranges 10.167.1–3.x, 10.167.11–13.x, and 10.167.21–23.x have no shared addresses.
+The script confirmed the AWS-usable count of 251 per subnet (256 − 5), which also matched Q10
+in my subnetting practice.
+
+Deliberate break — running `python3 check_my_vpc.py --break` replaced `balerica-private2-c`
+with `10.167.21.0/25` (a /25 starting at the same address as `balerica-private2-a`'s
+`10.167.21.0/24`). The script immediately caught it:
+
+```
+OVERLAPS  balerica-private2-a (10.167.21.0/24)  ↔  balerica-private2-c (10.167.21.0/25)
+```
+
+A /25 starting at .21.0 sits entirely inside the /24 at .21.0, so the overlap is total —
+every address in the /25 is also in the /24. This is exactly the kind of misconfiguration
+that would cause AWS to reject the second subnet at creation time.
+
+---
+
 ## EC2 Instance notes
 
 | Instance | AZ | Subnet | Private IPv4 | Instance ID | Terminated? |

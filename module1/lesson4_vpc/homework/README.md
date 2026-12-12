@@ -14,8 +14,6 @@
 | B | 2026-11-30 | America/New York | us-east-1b | 10.167.2.0/24 | 10.167.2.198 | vpc-0c96cb05660a87403 | i-02ead0c6eb36c1aa7 | ec2-32-194-175-92.compute-1.amazonaws.com | [`screenshots/public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
 | C | 2026-11-30 | America/New York | us-east-1c | 10.167.3.0/24 | 10.167.3.19 | vpc-0c96cb05660a87403 | i-01d558d02330f726e | ec2-98-84-149-190.compute-1.amazonaws.com | [`screenshots/public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 
-> Fill in Private IPv4, VPC ID, Instance ID, and Public IPv4 DNS from your screenshots and EC2 console after completing the lab. All three rows must share the same VPC ID.
-
 ---
 
 ## Evidence Checklist (Section 8)
@@ -33,6 +31,13 @@
 | Notes: how I put each EC2 in a different subnet | [`lesson4_notes.md`](lesson4_notes.md) | Yes |
 | Cisco Binary Game | [`screenshots/binary_game_high_score.jpg`](screenshots/binary_game_high_score.jpg) | Yes |
 | Subnetting practice (20 questions, work shown) | [`subnetting_practice_Twolliston.txt`](subnetting_practice_Twolliston.txt) | Yes |
+| BAM_7.1: check_my_vpc.py PLAN OK | [`screenshots/BAM_7.1.jpg`](screenshots/BAM_7.1.jpg) | Yes |
+| BAM_7.2: Jira backlog screenshots | [`screenshots/BAM_7.2a.jpg`](screenshots/BAM_7.2a.jpg), [`screenshots/BAM_7.2b.jpg`](screenshots/BAM_7.2b.jpg) | Yes |
+| BAM_7.3: Change request + classmate approval | [`screenshots/BAM_7.3a.jpg`](screenshots/BAM_7.3a.jpg), [`screenshots/BAM_7.3b.jpg`](screenshots/BAM_7.3b.jpg) | Yes |
+| BAM_7.4: Resource map — all 9 subnets | [`screenshots/BAM_7.4.jpg`](screenshots/BAM_7.4.jpg) | Yes |
+| BAM_7.5: Teardown ticket Done | [`screenshots/BAM_7.5.jpg`](screenshots/BAM_7.5.jpg) | Yes |
+| BAM_7.6: vpc_to_jira.py output | [`screenshots/BAM_7.6.jpg`](screenshots/BAM_7.6.jpg) | Yes |
+| BAM_7.7: Runbook Gates 01–03 + bash -n PASS | [`screenshots/BAM_7.7.jpg`](screenshots/BAM_7.7.jpg) | Yes |
 
 ---
 
