@@ -3,7 +3,7 @@ set -Eeuo pipefail
 export AWS_REGION="${AWS_REGION:-us-east-1}"
 export AWS_DEFAULT_REGION="$AWS_REGION" AWS_PAGER=""
 PROJECT="${PROJECT:-balerica}"
-NETWORK_PREFIX="${NETWORK_PREFIX:-10.20}"
+NETWORK_PREFIX="${NETWORK_PREFIX:-10.167}"
 VPC_CIDR="$NETWORK_PREFIX.0.0/16"
 STATE_FILE="${PROJECT}-network.env"
 trap 'echo "Deployment stopped at line $LINENO. Inspect $STATE_FILE and AWS before retrying; partial resources may remain." >&2' ERR
