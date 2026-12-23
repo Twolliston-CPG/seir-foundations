@@ -129,3 +129,36 @@ Gates 01–09 incur no or minimal charges (S3 storage and requests only from Gat
 This lab repeatedly emphasizes one rule: **do not delete or manipulate Terraform state, provider lock files, or authoritative HCL without explicit authorization.** A broken deployment is a support ticket. Unauthorized state deletion is an infrastructure incident. The distinction matters at work.
 
 Chewbacca is watching.
+
+---
+
+## Week 8 homework: evidence
+
+### Evidence table
+
+| Item | Class lab: `aws_vpc.app1` | BAM_8.1: `aws_vpc.mine` |
+|---|---|---|
+| Date | 2026-12-23 | 2026-12-23 |
+| Time zone | EST (America/New_York) | EST (America/New_York) |
+| Time of apply | about 14:32 | about 15:21 |
+| Region | eu-west-1 (Europe, Ireland) | eu-west-1 (Europe, Ireland) |
+| VPC ID | `vpc-0185c5394da5523ae` | `vpc-0a9b4c54c1db153f4` |
+| CIDR | `10.32.0.0/16` | `10.167.0.0/16` |
+| Terraform version | 1.17.3 | 1.17.3 |
+| AWS provider version | 5.100.0 (`~> 5.0`) | 5.100.0 (`~> 5.0`) |
+| Plan | 1 to add, 0 to change, 0 to destroy | 1 to add, 0 to change, 0 to destroy |
+| Apply result | Apply complete: 1 added | Apply complete: 1 added |
+| Destroyed? | No. Kept for next class. | Yes. Destroy complete: 1 destroyed, `state list` empty |
+| Folder | `class5` (only `0-Auth.tf` and `1-VPC.tf`) | `bam8_mine` (only `0-Auth.tf` and `1-VPC.tf`) |
+| Screenshots | [`tf_apply.jpg`](screenshots/tf_apply.jpg), [`tf_vpc_console.jpg`](screenshots/tf_vpc_console.jpg) | [`BAM_8.1.jpg`](screenshots/BAM_8.1.jpg) |
+
+### Checklist
+
+- [x] Week 7 complete (see `../lesson4_vpc/`)
+- [x] Terraform prerequisite check passing: [`tf_prereq_check.jpg`](screenshots/tf_prereq_check.jpg)
+- [x] Terraform build of the class VPC (`class5`, files 0 and 1 only)
+- [x] Console screenshot with matching VPC ID
+- [x] Notes written: [`lesson4a_notes.md`](lesson4a_notes.md)
+- [x] BAM_8.1 built, checked and destroyed
+
+Notes: the class VPC (`aws_vpc.app1`) and its state file were not destroyed. No state, `.terraform/` or `.tfvars` files are in this repo.
