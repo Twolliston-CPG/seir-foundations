@@ -40,3 +40,22 @@ The `Owner = "Chewbacca"` tag is not added by AWS or by Terraform on its own. I 
 **Why a separate folder keeps the class VPC safe**
 
 Terraform keeps track of what it built in a state file, `terraform.tfstate`, and that file lives in the folder where I run it. `class5` has its own state file that tracks `aws_vpc.app1`. `bam8_mine` has a different state file that tracks only `aws_vpc.mine`. When I ran `terraform destroy` inside `bam8_mine`, Terraform could only see `aws_vpc.mine`, so it had no way to touch `app1`. If I had destroyed from `class5`, the plan would have named `aws_vpc.app1`. Running `pwd` before destroy confirmed which folder I was in.
+
+## Remote state and the network
+
+I built the S3 bucket in a separate Terraform project, `bootstrap_state/`, because `class5` needs the bucket to exist before it can store its state there. If the bucket lived in `class5`, Terraform would need the backend to create the bucket that the backend points at, and that is circular. The bootstrap project keeps its own local state, and it created five resources: the bucket, versioning, the public access block, encryption and the `class5/` folder marker. `terraform init -migrate-state` copied my existing `class5` state from the local `terraform.tfstate` file into the bucket at `class5/terraform.tfstate`. I answered `yes` only after the prompt said it was copying from the local backend to the s3 backend. I proved it worked in two ways. `aws s3api head-object` found the state object (2,161 bytes), and `terraform plan -detailed-exitcode` printed "No changes" with `exit code: 0`. That told me Terraform still recognised `aws_vpc.app1` and wanted to create nothing new.
+
+The Internet Gateway and the NAT gateway do different jobs. The IGW gives a public subnet two-way access to the internet, so the public route table sends `0.0.0.0/0` to the IGW. The NAT gateway lets private subnets start connections out to the internet without being reachable from it, so the private route table sends `0.0.0.0/0` to the NAT. The NAT gateway sits in the public subnet in `eu-west-1a` and uses an Elastic IP. The design follows the "create network layers" idea in the Well-Architected Framework.
+
+There is only one NAT gateway, in `eu-west-1a`. If that Availability Zone goes down, the private subnets in `1b` and `1c` lose their outbound internet access, even though their own zones are fine. This is a single point of failure, and it goes against the multi-location advice in REL10-BP01. The fix is one NAT gateway per AZ, each with its own private route table, which costs more.
+
+I destroyed the network at the end of the lab because the NAT gateway and its Elastic IP bill by the hour. The destroy plan said 18 to destroy, and I read it first to confirm it listed only `class5` resources and not the bucket. I kept the S3 bucket and `bootstrap_state/`, because my empty state now lives in the bucket and the next class continues from there. A bucket holding a tiny state file costs a fraction of a cent.
+
+## Notes on the network build (what went wrong)
+
+- The class `5-Route.tf` used the old `route = [ { ... } ]` list style, which AWS provider 5.x rejects. First it asked for `core_network_arn`. Then, at apply time, it rejected the empty `""` values with `"" is not a valid CIDR block`.
+- The first apply created 9 resources (6 subnets, the IGW, the Elastic IP and the NAT gateway). The route tables and their 6 associations failed.
+- I rewrote both route tables with standard `route { ... }` blocks, made a new plan (8 to add) and applied it. Together the two applies added the 17 network resources, and `state list` showed 18 including the VPC.
+- `plan` did not catch this error. Only `apply` did, so a clean plan is not a guarantee.
+- `4-NAT.tf` prints a harmless warning: `vpc = true` is deprecated and should be `domain = "vpc"`.
+- A saved plan can only be applied once. When I re-ran my command block, Terraform said "Saved plan is stale", because the first run had already applied it.

@@ -162,3 +162,18 @@ Chewbacca is watching.
 - [x] BAM_8.1 built, checked and destroyed
 
 Notes: the class VPC (`aws_vpc.app1`) and its state file were not destroyed. No state, `.terraform/` or `.tfvars` files are in this repo.
+
+**Update (2026-12-23, after the Week 8 screenshots):** the `app1` VPC shown in the Week 8 screenshots (`vpc-0185c5394da5523ae`) was deleted from my AWS account later the same day, so it is no longer there. I recreated `app1` with `terraform apply` as `vpc-0320e15ea774a7806`. I then destroyed that VPC at 21:01 EST in the Week 9 class 5 lab (step 8.5), so `app1` no longer exists in my account. The Week 8 screenshots and notes are accurate for when I took them. The Week 9 evidence is in the section below.
+
+---
+
+## Week 9 homework: class 5 lab evidence
+
+| Date (local) | Time zone | Bucket name (account number blurred) | State key | VPC ID | NAT gateway ID | Resources added (8.4) | Resources destroyed (8.5) | Screenshots |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | America/New_York (EST) | seir-tfstate-XXXXXXXXXXXX-twolliston01 | class5/terraform.tfstate | vpc-0320e15ea774a7806 | nat-0df15ee3a3dcf7ca2 | 17 (9 in the first apply, 8 in the second) | 18 | [`tf_bootstrap.jpg`](screenshots/tf_bootstrap.jpg), [`tf_migrate.jpg`](screenshots/tf_migrate.jpg), [`tf_network_apply.jpg`](screenshots/tf_network_apply.jpg), [`tf_network_console.jpg`](screenshots/tf_network_console.jpg), [`tf_destroy.jpg`](screenshots/tf_destroy.jpg) |
+
+Notes on the row:
+- The network build took two applies. The first created 9 resources, and the route tables failed because the class `5-Route.tf` does not work with AWS provider 5.x. After I rewrote the route tables, the second apply added the remaining 8. Together that is 17 added, and `state list` showed 18 with the VPC. Details are in [`lesson4a_notes.md`](lesson4a_notes.md).
+- The `app1` VPC ID is `vpc-0320e15ea774a7806` (the VPC was recreated earlier the same day).
+- The S3 state bucket and `bootstrap_state/` were kept. The NAT gateway shows as deleted and no Elastic IP is left.
