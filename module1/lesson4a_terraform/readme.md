@@ -181,28 +181,30 @@ Notes on the row:
 
 ### 21 runs (plan, apply, destroy)
 
-Each run used the fixed class 5 network code in a separate folder with its own local state. I changed the VPC name (`runNN`) and the CIDR block for each run, and every plan said `18 to add`. I destroyed each run before starting the next one. Times are America/New_York (EST) and come from the plan file timestamp. No more than 7 runs were planned on any one day: 7 on Dec 23, 7 on Dec 24 and 7 on Dec 25.
+Each run used the fixed class 5 network code in the `class5_21runs` folder with its own local state (no backend, no `outputs.tf`). Before each run I changed two things: the VPC name (`runNN`) and the CIDR, and every plan said `Plan: 18 to add, 0 to change, 0 to destroy.` I destroyed each run (18 resources) before starting the next one, and `terraform state list` was empty after every destroy. Run 1 uses my Week 7 CIDR (`10.167.0.0/16`) and each run adds 1 to the second number. Dates and times are America/New_York (EST) from the plan file timestamp, and no more than 7 plans fall on any one day (7 on Dec 23, 7 on Dec 24, 7 on Dec 25).
 
-| Run | Plan time (EST) | VPC ID | CIDR | Plan output | Console screenshot |
-|---|---|---|---|---|---|
-| 1 | 2026-12-23 21:16 | vpc-0fe305c2018ab962e | 10.167.0.0/16 | [`tfplan-1798078619.txt`](runs/run01/tfplan-1798078619.txt) | [`run01_resource_map.jpg`](runs/run01/run01_resource_map.jpg) |
-| 2 | 2026-12-23 21:38 | vpc-06f16d9b172f9e573 | 10.168.0.0/16 | [`tfplan-1798079914.txt`](runs/run02/tfplan-1798079914.txt) | [`run02_resource_map.jpg`](runs/run02/run02_resource_map.jpg) |
-| 3 | 2026-12-23 21:48 | vpc-01e6b8ae4f822627d | 10.169.0.0/16 | [`tfplan-1798080513.txt`](runs/run03/tfplan-1798080513.txt) | [`run03_resource_map.jpg`](runs/run03/run03_resource_map.jpg) |
-| 4 | 2026-12-23 22:07 | vpc-0af07e5a189c8643c | 10.170.0.0/16 | [`tfplan-1798081648.txt`](runs/run04/tfplan-1798081648.txt) | [`run04_resource_map.jpg`](runs/run04/run04_resource_map.jpg) |
-| 5 | 2026-12-23 22:22 | vpc-08c595b150569ef91 | 10.171.0.0/16 | [`tfplan-1798082526.txt`](runs/run05/tfplan-1798082526.txt) | [`run05_resource_map.jpg`](runs/run05/run05_resource_map.jpg) |
-| 6 | 2026-12-23 22:39 | vpc-0b4d3f818cd5b09d4 | 10.172.0.0/16 | [`tfplan-1798083587.txt`](runs/run06/tfplan-1798083587.txt) | [`run06_resource_map.jpg`](runs/run06/run06_resource_map.jpg) |
-| 7 | 2026-12-23 22:52 | vpc-04d66102bdf5403e4 | 10.173.0.0/16 | [`tfplan-1798084358.txt`](runs/run07/tfplan-1798084358.txt) | [`run07_resource_map.jpg`](runs/run07/run07_resource_map.jpg) |
-| 8 | 2026-12-24 11:58 | vpc-0d724d88bb8fe0670 | 10.174.0.0/16 | [`tfplan-1798131487.txt`](runs/run08/tfplan-1798131487.txt) | [`run08_resource_map.jpg`](runs/run08/run08_resource_map.jpg) |
-| 9 | 2026-12-24 12:07 | vpc-0df00f0ae948a490e | 10.175.0.0/16 | [`tfplan-1798132072.txt`](runs/run09/tfplan-1798132072.txt) | [`run09_resource_map.jpg`](runs/run09/run09_resource_map.jpg) |
-| 10 | 2026-12-24 12:17 | vpc-06d3f6f6a06d52eeb | 10.176.0.0/16 | [`tfplan-1798132633.txt`](runs/run10/tfplan-1798132633.txt) | [`run10_resource_map.jpg`](runs/run10/run10_resource_map.jpg) |
-| 11 | 2026-12-24 12:41 | vpc-0a5689daa77714a79 | 10.177.0.0/16 | [`tfplan-1798134065.txt`](runs/run11/tfplan-1798134065.txt) | [`run11_resource_map.jpg`](runs/run11/run11_resource_map.jpg) |
-| 12 | 2026-12-24 12:55 | vpc-0dce0fc050ceb3027 | 10.178.0.0/16 | [`tfplan-1798134916.txt`](runs/run12/tfplan-1798134916.txt) | [`run12_resource_map.jpg`](runs/run12/run12_resource_map.jpg) |
-| 13 | 2026-12-24 13:05 | vpc-02fcc268f40f4f569 | 10.179.0.0/16 | [`tfplan-1798135545.txt`](runs/run13/tfplan-1798135545.txt) | [`run13_resource_map.jpg`](runs/run13/run13_resource_map.jpg) |
-| 14 | 2026-12-24 13:14 | vpc-0cdad9b2c7df3bebd | 10.180.0.0/16 | [`tfplan-1798136049.txt`](runs/run14/tfplan-1798136049.txt) | [`run14_resource_map.jpg`](runs/run14/run14_resource_map.jpg) |
-| 15 | 2026-12-25 10:33 | vpc-0c55f3f61307a9346 | 10.181.0.0/16 | [`tfplan-1798212784.txt`](runs/run15/tfplan-1798212784.txt) | [`run15_resource_map.jpg`](runs/run15/run15_resource_map.jpg) |
-| 16 | 2026-12-25 11:20 | vpc-0f570f1ce948ea525 | 10.182.0.0/16 | [`tfplan-1798215619.txt`](runs/run16/tfplan-1798215619.txt) | [`run16_resource_map.jpg`](runs/run16/run16_resource_map.jpg) |
-| 17 | 2026-12-25 11:35 | vpc-07af2690ef5143c44 | 10.183.0.0/16 | [`tfplan-1798216557.txt`](runs/run17/tfplan-1798216557.txt) | [`run17_resource_map.jpg`](runs/run17/run17_resource_map.jpg) |
-| 18 | 2026-12-25 11:52 | vpc-02425c14a552dfbe2 | 10.184.0.0/16 | [`tfplan-1798217560.txt`](runs/run18/tfplan-1798217560.txt) | [`run18_resource_map.jpg`](runs/run18/run18_resource_map.jpg) |
-| 19 | 2026-12-25 12:11 | vpc-0d039b01c02714e2a | 10.185.0.0/16 | [`tfplan-1798218696.txt`](runs/run19/tfplan-1798218696.txt) | [`run19_resource_map.jpg`](runs/run19/run19_resource_map.jpg) |
-| 20 | 2026-12-25 12:30 | vpc-0e97366ae4d253a1d | 10.186.0.0/16 | [`tfplan-1798219827.txt`](runs/run20/tfplan-1798219827.txt) | [`run20_resource_map.jpg`](runs/run20/run20_resource_map.jpg) |
-| 21 | 2026-12-25 12:43 | vpc-099b528fc3fc1e101 | 10.187.0.0/16 | [`tfplan-1798220598.txt`](runs/run21/tfplan-1798220598.txt) | [`run21_resource_map.jpg`](runs/run21/run21_resource_map.jpg) |
+Note on the screenshots: the console Resource map shows **3** route tables for each VPC. That is the 2 route tables Terraform creates (`public` and `private`) plus the VPC's automatic main route table, which AWS always adds.
+
+| Run | Date (local) | Terraform resource | `Name` tag | VPC CIDR | VPC ID | Plan file | Plan says | Destroyed? | Screenshot |
+|-----|--------------|--------------------|------------|----------|--------|-----------|-----------|------------|------------|
+| 01 | 2026-12-23 | `aws_vpc.run01` | run01 | 10.167.0.0/16 | vpc-0fe305c2018ab962e | [`tfplan-1798078619.txt`](runs/run01/tfplan-1798078619.txt) | 18 to add | Yes, 18 destroyed | [`run01_resource_map.jpg`](runs/run01/run01_resource_map.jpg) |
+| 02 | 2026-12-23 | `aws_vpc.run02` | run02 | 10.168.0.0/16 | vpc-06f16d9b172f9e573 | [`tfplan-1798079914.txt`](runs/run02/tfplan-1798079914.txt) | 18 to add | Yes, 18 destroyed | [`run02_resource_map.jpg`](runs/run02/run02_resource_map.jpg) |
+| 03 | 2026-12-23 | `aws_vpc.run03` | run03 | 10.169.0.0/16 | vpc-01e6b8ae4f822627d | [`tfplan-1798080513.txt`](runs/run03/tfplan-1798080513.txt) | 18 to add | Yes, 18 destroyed | [`run03_resource_map.jpg`](runs/run03/run03_resource_map.jpg) |
+| 04 | 2026-12-23 | `aws_vpc.run04` | run04 | 10.170.0.0/16 | vpc-0af07e5a189c8643c | [`tfplan-1798081648.txt`](runs/run04/tfplan-1798081648.txt) | 18 to add | Yes, 18 destroyed | [`run04_resource_map.jpg`](runs/run04/run04_resource_map.jpg) |
+| 05 | 2026-12-23 | `aws_vpc.run05` | run05 | 10.171.0.0/16 | vpc-08c595b150569ef91 | [`tfplan-1798082526.txt`](runs/run05/tfplan-1798082526.txt) | 18 to add | Yes, 18 destroyed | [`run05_resource_map.jpg`](runs/run05/run05_resource_map.jpg) |
+| 06 | 2026-12-23 | `aws_vpc.run06` | run06 | 10.172.0.0/16 | vpc-0b4d3f818cd5b09d4 | [`tfplan-1798083587.txt`](runs/run06/tfplan-1798083587.txt) | 18 to add | Yes, 18 destroyed | [`run06_resource_map.jpg`](runs/run06/run06_resource_map.jpg) |
+| 07 | 2026-12-23 | `aws_vpc.run07` | run07 | 10.173.0.0/16 | vpc-04d66102bdf5403e4 | [`tfplan-1798084358.txt`](runs/run07/tfplan-1798084358.txt) | 18 to add | Yes, 18 destroyed | [`run07_resource_map.jpg`](runs/run07/run07_resource_map.jpg) |
+| 08 | 2026-12-24 | `aws_vpc.run08` | run08 | 10.174.0.0/16 | vpc-0d724d88bb8fe0670 | [`tfplan-1798131487.txt`](runs/run08/tfplan-1798131487.txt) | 18 to add | Yes, 18 destroyed | [`run08_resource_map.jpg`](runs/run08/run08_resource_map.jpg) |
+| 09 | 2026-12-24 | `aws_vpc.run09` | run09 | 10.175.0.0/16 | vpc-0df00f0ae948a490e | [`tfplan-1798132072.txt`](runs/run09/tfplan-1798132072.txt) | 18 to add | Yes, 18 destroyed | [`run09_resource_map.jpg`](runs/run09/run09_resource_map.jpg) |
+| 10 | 2026-12-24 | `aws_vpc.run10` | run10 | 10.176.0.0/16 | vpc-06d3f6f6a06d52eeb | [`tfplan-1798132633.txt`](runs/run10/tfplan-1798132633.txt) | 18 to add | Yes, 18 destroyed | [`run10_resource_map.jpg`](runs/run10/run10_resource_map.jpg) |
+| 11 | 2026-12-24 | `aws_vpc.run11` | run11 | 10.177.0.0/16 | vpc-0a5689daa77714a79 | [`tfplan-1798134065.txt`](runs/run11/tfplan-1798134065.txt) | 18 to add | Yes, 18 destroyed | [`run11_resource_map.jpg`](runs/run11/run11_resource_map.jpg) |
+| 12 | 2026-12-24 | `aws_vpc.run12` | run12 | 10.178.0.0/16 | vpc-0dce0fc050ceb3027 | [`tfplan-1798134916.txt`](runs/run12/tfplan-1798134916.txt) | 18 to add | Yes, 18 destroyed | [`run12_resource_map.jpg`](runs/run12/run12_resource_map.jpg) |
+| 13 | 2026-12-24 | `aws_vpc.run13` | run13 | 10.179.0.0/16 | vpc-02fcc268f40f4f569 | [`tfplan-1798135545.txt`](runs/run13/tfplan-1798135545.txt) | 18 to add | Yes, 18 destroyed | [`run13_resource_map.jpg`](runs/run13/run13_resource_map.jpg) |
+| 14 | 2026-12-24 | `aws_vpc.run14` | run14 | 10.180.0.0/16 | vpc-0cdad9b2c7df3bebd | [`tfplan-1798136049.txt`](runs/run14/tfplan-1798136049.txt) | 18 to add | Yes, 18 destroyed | [`run14_resource_map.jpg`](runs/run14/run14_resource_map.jpg) |
+| 15 | 2026-12-25 | `aws_vpc.run15` | run15 | 10.181.0.0/16 | vpc-0c55f3f61307a9346 | [`tfplan-1798212784.txt`](runs/run15/tfplan-1798212784.txt) | 18 to add | Yes, 18 destroyed | [`run15_resource_map.jpg`](runs/run15/run15_resource_map.jpg) |
+| 16 | 2026-12-25 | `aws_vpc.run16` | run16 | 10.182.0.0/16 | vpc-0f570f1ce948ea525 | [`tfplan-1798215619.txt`](runs/run16/tfplan-1798215619.txt) | 18 to add | Yes, 18 destroyed | [`run16_resource_map.jpg`](runs/run16/run16_resource_map.jpg) |
+| 17 | 2026-12-25 | `aws_vpc.run17` | run17 | 10.183.0.0/16 | vpc-07af2690ef5143c44 | [`tfplan-1798216557.txt`](runs/run17/tfplan-1798216557.txt) | 18 to add | Yes, 18 destroyed | [`run17_resource_map.jpg`](runs/run17/run17_resource_map.jpg) |
+| 18 | 2026-12-25 | `aws_vpc.run18` | run18 | 10.184.0.0/16 | vpc-02425c14a552dfbe2 | [`tfplan-1798217560.txt`](runs/run18/tfplan-1798217560.txt) | 18 to add | Yes, 18 destroyed | [`run18_resource_map.jpg`](runs/run18/run18_resource_map.jpg) |
+| 19 | 2026-12-25 | `aws_vpc.run19` | run19 | 10.185.0.0/16 | vpc-0d039b01c02714e2a | [`tfplan-1798218696.txt`](runs/run19/tfplan-1798218696.txt) | 18 to add | Yes, 18 destroyed | [`run19_resource_map.jpg`](runs/run19/run19_resource_map.jpg) |
+| 20 | 2026-12-25 | `aws_vpc.run20` | run20 | 10.186.0.0/16 | vpc-0e97366ae4d253a1d | [`tfplan-1798219827.txt`](runs/run20/tfplan-1798219827.txt) | 18 to add | Yes, 18 destroyed | [`run20_resource_map.jpg`](runs/run20/run20_resource_map.jpg) |
+| 21 | 2026-12-25 | `aws_vpc.run21` | run21 | 10.187.0.0/16 | vpc-099b528fc3fc1e101 | [`tfplan-1798220598.txt`](runs/run21/tfplan-1798220598.txt) | 18 to add | Yes, 18 destroyed | [`run21_resource_map.jpg`](runs/run21/run21_resource_map.jpg) |

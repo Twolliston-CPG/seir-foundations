@@ -59,3 +59,9 @@ I destroyed the network at the end of the lab because the NAT gateway and its El
 - `plan` did not catch this error. Only `apply` did, so a clean plan is not a guarantee.
 - `4-NAT.tf` prints a harmless warning: `vpc = true` is deprecated and should be `domain = "vpc"`.
 - A saved plan can only be applied once. When I re-ran my command block, Terraform said "Saved plan is stale", because the first run had already applied it.
+
+## 21 runs
+
+Run 1 took me about 25 minutes from the first plan to the finished destroy, and run 21 took about 13 minutes. The step that got faster the most was the plan, because by then I knew what to look for in the output and where to look for it. The one thing that went wrong was on run 20, when I ran the apply before making a new plan. Terraform refused with "Saved plan is stale", because the old plan file had already been used and the state had changed since. I fixed it by running the plan step first, then the apply.
+
+If I rename `aws_vpc.app1` to `aws_vpc.run01` in my code, Terraform still sees `app1` in the state but no longer finds it in my code, so it plans to destroy the real VPC in AWS and create a new one called `run01`. A resource's address is its identity, so a new name looks like a different resource to Terraform, not a rename of the old one.
