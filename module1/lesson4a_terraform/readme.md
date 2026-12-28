@@ -208,3 +208,41 @@ Note on the screenshots: the console Resource map shows **3** route tables for e
 | 19 | 2026-12-25 | `aws_vpc.run19` | run19 | 10.185.0.0/16 | vpc-0d039b01c02714e2a | [`tfplan-1798218696.txt`](runs/run19/tfplan-1798218696.txt) | 18 to add | Yes, 18 destroyed | [`run19_resource_map.jpg`](runs/run19/run19_resource_map.jpg) |
 | 20 | 2026-12-25 | `aws_vpc.run20` | run20 | 10.186.0.0/16 | vpc-0e97366ae4d253a1d | [`tfplan-1798219827.txt`](runs/run20/tfplan-1798219827.txt) | 18 to add | Yes, 18 destroyed | [`run20_resource_map.jpg`](runs/run20/run20_resource_map.jpg) |
 | 21 | 2026-12-25 | `aws_vpc.run21` | run21 | 10.187.0.0/16 | vpc-099b528fc3fc1e101 | [`tfplan-1798220598.txt`](runs/run21/tfplan-1798220598.txt) | 18 to add | Yes, 18 destroyed | [`run21_resource_map.jpg`](runs/run21/run21_resource_map.jpg) |
+
+
+---
+
+## Week 9 homework: evidence checklist
+
+| Item | File | Done? |
+|------|------|-------|
+| Maarek SAA, Section 12 (Amazon S3 Introduction) quiz completed | [`screenshots/Maarek_Section12_quiz.jpg`](screenshots/Maarek_Section12_quiz.jpg) | Yes |
+| Maarek SAA, Section 13 (Advanced Amazon S3) quiz completed | [`screenshots/Maarek_Section13_quiz.jpg`](screenshots/Maarek_Section13_quiz.jpg) | Yes |
+| Udemy, Terraform certification course, Sections 3-4 | [`screenshots/Udemy_TFCert_Sections3-4.jpg`](screenshots/Udemy_TFCert_Sections3-4.jpg) | Yes |
+| Udemy, AWS Terraform course, Section 2 (videos 10-16) and Section 3 | [`screenshots/Udemy_AWSTF_Sections2-3.jpg`](screenshots/Udemy_AWSTF_Sections2-3.jpg) | Yes |
+| Week 7, everything, including BAM_7.1-7.7 | [`../lesson4_vpc/`](../lesson4_vpc/) | Yes |
+| Terraform prerequisite check, every check passing | [`screenshots/tf_prereq_check.jpg`](screenshots/tf_prereq_check.jpg) | Yes |
+| Terraform build: apply, state list, state show | [`screenshots/tf_apply.jpg`](screenshots/tf_apply.jpg) | Yes |
+| VPC `app1` in the console, `eu-west-1` | [`screenshots/tf_vpc_console.jpg`](screenshots/tf_vpc_console.jpg) | Yes |
+| Terraform build evidence table (Section 7.4) | in this README | Yes |
+| Notes: What Terraform did | [`lesson4a_notes.md`](lesson4a_notes.md) | Yes |
+| Class 5 lab: S3 bucket bootstrapped | [`screenshots/tf_bootstrap.jpg`](screenshots/tf_bootstrap.jpg) | Yes |
+| Class 5 lab: state migrated to S3, exit code 0 | [`screenshots/tf_migrate.jpg`](screenshots/tf_migrate.jpg) | Yes |
+| Class 5 lab: files 2-5 applied, 18 resources | [`screenshots/tf_network_apply.jpg`](screenshots/tf_network_apply.jpg), [`screenshots/tf_network_console.jpg`](screenshots/tf_network_console.jpg) | Yes |
+| Class 5 lab: network destroyed with a reviewed plan | [`screenshots/tf_destroy.jpg`](screenshots/tf_destroy.jpg) | Yes |
+| Class 5 lab evidence table (Section 8.6) | in this README | Yes |
+| Notes: Remote state and the network | [`lesson4a_notes.md`](lesson4a_notes.md) | Yes |
+| 21 deployments: resource map and plan text for each run | [`runs/run01/`](runs/run01/) to [`runs/run21/`](runs/run21/) | Yes |
+| 21 deployments evidence table (Section 10.5) | in this README | Yes |
+| Notes: 21 runs | [`lesson4a_notes.md`](lesson4a_notes.md) | Yes |
+| Terraform interview quiz (12 questions, names and sources on every answer) | [`terraform_interview_TimWolliston.txt`](terraform_interview_TimWolliston.txt) | Yes |
+| BAM_8.1: my own VPC built, checked, and destroyed | [`screenshots/BAM_8.1.jpg`](screenshots/BAM_8.1.jpg) | Yes |
+| Notes: My own VPC (BAM_8.1) | [`lesson4a_notes.md`](lesson4a_notes.md) | Yes |
+
+- **Link to my Week 7 folder on GitHub:** https://github.com/Twolliston-CPG/seir-foundations/tree/main/module1/lesson4_vpc
+- **Week 7 and Week 8 items I finished this week:** Week 7 was finished and pushed on Dec 12. These Week 8 items were finished late, on Dec 23: the Terraform prerequisite check, the class VPC build and console screenshot, the Terraform build evidence table, the "What Terraform did" notes, BAM_8.1 (built, checked and destroyed), and the BAM_8.1 notes.
+- **My change control ticket key (BAM_9.4, extra credit):** None. I did not do the extra credit.
+- **Did the prerequisite script pass on the first try? If not, what did you fix?** It passed on the first try. Nothing needed fixing.
+- **My class VPC ID (`app1`) from Terraform:** `vpc-0320e15ea774a7806`
+- **Confirmation that the class network (and its NAT gateway) is destroyed, and my S3 state bucket is kept:** Yes. `terraform destroy` removed all 18 resources, including NAT gateway `nat-0df15ee3a3dcf7ca2`, and no Elastic IP is left. The S3 state bucket and `bootstrap_state/` were kept.
+- **My practice VPC's CIDR (BAM_8.1), and confirmation that it's destroyed:** `10.167.0.0/16`. Yes, destroyed: `Destroy complete! Resources: 1 destroyed.` and `terraform state list` was empty.
